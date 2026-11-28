@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Notes from the Cloud — Spun Street Diaries</title>
+<meta name="application-name" content="Notes from the Cloud — Spun Street Diaries">
 <meta name="description" content="Thoughts from a homeless diary. Los Angeles, 2025–2026.">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -336,6 +337,7 @@ h1 span {
   width: 100%; height: 100%;
   pointer-events: none;
   display: none;
+  mix-blend-mode: screen;
 }
 #smoke.on { display: block; }
 body.gated { overflow: hidden; }
@@ -889,6 +891,7 @@ body.gated { overflow: hidden; }
   </div>
 </div>
 <script>
+document.title = 'Notes from the Cloud — Spun Street Diaries';
 const GATE_KEY = 'nfc-ok';
 const GATE_HASH = 'baedd6ffd5f287f90ac902ba5c7d622db84c092aed62d5239781d57c2ec32503';
 const bar = document.querySelector('.progress');
@@ -919,34 +922,62 @@ function unlock() {
 }
 
 function playIntroAudio(ctx) {
-  const t0 = ctx.currentTime + 1.35;
+  const t0 = ctx.currentTime + 0.55;
   const shriek = ctx.createOscillator();
   const shriekG = ctx.createGain();
   shriek.type = 'sawtooth';
-  shriek.frequency.setValueAtTime(1680, t0);
-  shriek.frequency.exponentialRampToValueAtTime(3100, t0 + 0.22);
-  shriek.frequency.exponentialRampToValueAtTime(2400, t0 + 0.48);
+  shriek.frequency.setValueAtTime(2100, t0);
+  shriek.frequency.exponentialRampToValueAtTime(3900, t0 + 0.12);
+  shriek.frequency.exponentialRampToValueAtTime(3000, t0 + 0.26);
   shriekG.gain.setValueAtTime(0.0001, t0);
-  shriekG.gain.exponentialRampToValueAtTime(0.22, t0 + 0.04);
-  shriekG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
+  shriekG.gain.exponentialRampToValueAtTime(0.24, t0 + 0.02);
+  shriekG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
   shriek.connect(shriekG).connect(ctx.destination);
   shriek.start(t0);
-  shriek.stop(t0 + 0.52);
+  shriek.stop(t0 + 0.3);
 
-  const heStart = t0 + 0.62;
+  const heStart = t0 + 0.34;
   for (let i = 0; i < 8; i++) {
     const o = ctx.createOscillator();
     const g = ctx.createGain();
-    const t = heStart + i * 0.11;
+    const t = heStart + i * 0.062;
     o.type = 'triangle';
-    o.frequency.setValueAtTime(920 + (i % 2) * 180, t);
+    o.frequency.setValueAtTime(1180 + (i % 2) * 230, t);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    g.gain.exponentialRampToValueAtTime(0.18, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.052);
     o.connect(g).connect(ctx.destination);
     o.start(t);
-    o.stop(t + 0.1);
+    o.stop(t + 0.055);
   }
+}
+
+function spawnPuff(mouthX, mouthY) {
+  const jet = Math.random();
+  return {
+    x: mouthX + (Math.random() - 0.55) * 28,
+    y: mouthY + (Math.random() - 0.35) * 22,
+    vx: -5.8 - Math.random() * 5.2 - jet * 2.2,
+    vy: 3.4 + Math.random() * 4.6 + jet * 1.6,
+    r: 42 + Math.random() * 110,
+    a: 0.22 + Math.random() * 0.32,
+    life: 0,
+    max: 100 + Math.random() * 70,
+    wobble: Math.random() * Math.PI * 2
+  };
+}
+
+function drawPuff(ctx2, p, fade) {
+  const g = ctx2.createRadialGradient(p.x, p.y, p.r * 0.04, p.x, p.y, p.r);
+  const a = Math.max(0, p.a * fade);
+  g.addColorStop(0, `rgba(245,247,250,${a})`);
+  g.addColorStop(0.22, `rgba(214,220,226,${a * 0.72})`);
+  g.addColorStop(0.55, `rgba(168,176,186,${a * 0.32})`);
+  g.addColorStop(1, 'rgba(140,148,156,0)');
+  ctx2.fillStyle = g;
+  ctx2.beginPath();
+  ctx2.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+  ctx2.fill();
 }
 
 function blowSmoke() {
@@ -955,38 +986,30 @@ function blowSmoke() {
   smoke.width = innerWidth * dpr;
   smoke.height = innerHeight * dpr;
   smoke.classList.add('on');
+  const mouthX = innerWidth * 0.94;
+  const mouthY = innerHeight * 0.07;
   const parts = [];
-  const mouthY = innerHeight * 0.42;
-  for (let i = 0; i < 90; i++) {
-    parts.push({
-      x: -40 + Math.random() * 30,
-      y: mouthY + (Math.random() - 0.5) * 48,
-      vx: 4.2 + Math.random() * 5.4,
-      vy: (Math.random() - 0.5) * 1.4,
-      r: 28 + Math.random() * 70,
-      a: 0.12 + Math.random() * 0.22,
-      life: 0,
-      max: 90 + Math.random() * 50
-    });
-  }
+  for (let i = 0; i < 70; i++) parts.push(spawnPuff(mouthX, mouthY));
   let frame = 0;
   const tick = () => {
     ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx2.clearRect(0, 0, innerWidth, innerHeight);
+    if (frame < 36) {
+      for (let i = 0; i < 6; i++) parts.push(spawnPuff(mouthX, mouthY));
+    }
     parts.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vx *= 0.992;
-      p.r *= 1.012;
+      p.wobble += 0.045;
+      p.x += p.vx + Math.sin(p.wobble) * 0.55;
+      p.y += p.vy + Math.cos(p.wobble * 0.8) * 0.35;
+      p.vx *= 0.994;
+      p.vy *= 0.996;
+      p.r *= 1.018;
       p.life++;
-      const fade = 1 - p.life / p.max;
-      ctx2.beginPath();
-      ctx2.fillStyle = `rgba(210,218,226,${Math.max(0, p.a * fade)})`;
-      ctx2.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx2.fill();
+      const fade = Math.pow(1 - p.life / p.max, 1.15);
+      if (fade > 0) drawPuff(ctx2, p, fade);
     });
     frame++;
-    if (frame < 160) requestAnimationFrame(tick);
+    if (frame < 200) requestAnimationFrame(tick);
     else {
       smoke.classList.remove('on');
       ctx2.clearRect(0, 0, innerWidth, innerHeight);
