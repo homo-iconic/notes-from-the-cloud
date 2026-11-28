@@ -1020,19 +1020,19 @@ function spawnPuff(ox, oy, hole) {
   const px = -ny, py = nx;
   const side = (Math.random() - 0.5) * 2;
   const along = Math.random();
-  const speed = 6.5 + Math.random() * 5.5;
+  const speed = 15 + Math.random() * 10;
   return {
     hole,
-    x: ox + nx * along * 70 + px * side * (24 + along * 80),
-    y: oy + ny * along * 70 + py * side * (24 + along * 80),
-    vx: nx * speed + (Math.random() - 0.5) * 2.2,
-    vy: ny * speed + (Math.random() - 0.5) * 2.6,
-    rx: 70 + Math.random() * 160,
-    ry: 50 + Math.random() * 130,
+    x: ox + nx * along * 50 + px * side * (20 + along * 70),
+    y: oy + ny * along * 50 + py * side * (20 + along * 70),
+    vx: nx * speed + (Math.random() - 0.5) * 3,
+    vy: ny * speed + (Math.random() - 0.5) * 3.4,
+    rx: 90 + Math.random() * 180,
+    ry: 65 + Math.random() * 150,
     rot: Math.random() * Math.PI,
-    a: hole ? 0.1 + Math.random() * 0.12 : 0.34 + Math.random() * 0.28,
+    a: hole ? 0.08 + Math.random() * 0.1 : 0.42 + Math.random() * 0.32,
     life: 0,
-    max: 78 + Math.random() * 36,
+    max: 52 + Math.random() * 22,
     wobble: Math.random() * Math.PI * 2
   };
 }
@@ -1067,42 +1067,47 @@ function blowSmoke() {
   const ox = innerWidth + 40;
   const oy = -40;
   const parts = [];
-  for (let i = 0; i < 280; i++) parts.push(spawnPuff(ox, oy, false));
-  for (let i = 0; i < 14; i++) parts.push(spawnPuff(ox, oy, true));
+  for (let i = 0; i < 340; i++) parts.push(spawnPuff(ox, oy, false));
+  for (let i = 0; i < 12; i++) parts.push(spawnPuff(ox, oy, true));
   let frame = 0;
   const tick = () => {
     ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx2.clearRect(0, 0, innerWidth, innerHeight);
-    if (frame < 18) {
-      for (let i = 0; i < 12; i++) parts.push(spawnPuff(ox, oy, Math.random() < 0.06));
+    if (frame < 420) {
+      for (let i = 0; i < 10; i++) parts.push(spawnPuff(ox, oy, Math.random() < 0.05));
+    }
+    if (frame % 8 === 0) {
+      for (let i = parts.length - 1; i >= 0; i--) {
+        if (parts[i].life > parts[i].max) parts.splice(i, 1);
+      }
     }
     ctx2.globalCompositeOperation = 'source-over';
     parts.forEach(p => {
       if (p.hole) return;
-      p.wobble += 0.06;
-      p.x += p.vx + Math.sin(p.wobble) * 0.9;
-      p.y += p.vy + Math.cos(p.wobble) * 0.7;
-      p.rx *= 1.018;
-      p.ry *= 1.016;
+      p.wobble += 0.08;
+      p.x += p.vx + Math.sin(p.wobble) * 1.1;
+      p.y += p.vy + Math.cos(p.wobble) * 0.85;
+      p.rx *= 1.022;
+      p.ry *= 1.02;
       p.life++;
-      const fade = Math.pow(Math.max(0, 1 - p.life / p.max), 0.95);
+      const fade = Math.pow(Math.max(0, 1 - p.life / p.max), 0.85);
       if (fade > 0.03) drawPuff(ctx2, p, fade);
     });
     ctx2.globalCompositeOperation = 'destination-out';
     parts.forEach(p => {
       if (!p.hole) return;
-      p.wobble += 0.08;
-      p.x += p.vx * 0.85 + Math.sin(p.wobble) * 1.1;
-      p.y += p.vy * 0.85;
-      p.rx *= 1.02;
-      p.ry *= 1.018;
+      p.wobble += 0.1;
+      p.x += p.vx * 0.9 + Math.sin(p.wobble) * 1.2;
+      p.y += p.vy * 0.9;
+      p.rx *= 1.024;
+      p.ry *= 1.02;
       p.life++;
-      const fade = Math.pow(Math.max(0, 1 - p.life / p.max), 0.9);
+      const fade = Math.pow(Math.max(0, 1 - p.life / p.max), 0.85);
       if (fade > 0.03) drawPuff(ctx2, p, fade);
     });
     ctx2.globalCompositeOperation = 'source-over';
     frame++;
-    if (frame < 150) requestAnimationFrame(tick);
+    if (frame < 720) requestAnimationFrame(tick);
     else {
       smoke.classList.remove('on');
       ctx2.clearRect(0, 0, innerWidth, innerHeight);
@@ -1111,7 +1116,7 @@ function blowSmoke() {
   requestAnimationFrame(tick);
 }
 
-const TWEAKER_MS = 14000;
+const TWEAKER_MS = 22000;
 function playTweaker() {
   const hold = document.getElementById('yt-hold');
   hold.innerHTML = '';
