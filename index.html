@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Notes from the Cloud — Spun Street Diaries</title>
+<meta name="description" content="Thoughts from a homeless diary. Los Angeles, 2025–2026.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #000000;
+  --card: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-2: #3a3a3c;
+  --muted: #6e6e73;
+  --mute-on-dark: #a1a1a6;
+  --line: rgba(0,0,0,.08);
+  --line-dark: rgba(255,255,255,.12);
+  --ice: #c5d4e0;
+  --gold: #c6b08a;
+  --pad: clamp(1.25rem, 5vw, 2.5rem);
+  --read: 40rem;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #f5f5f7;
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -.011em;
+}
+.stars {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  width: 100%; height: 100%;
+}
+.hero > .crystal { display: none; }
+.progress {
+  position: fixed; top: 0; left: 0; height: 1.5px; width: 0;
+  background: var(--gold); z-index: 50;
+}
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(env(safe-area-inset-top, 0px) + .7rem) var(--pad) .7rem;
+  background: rgba(0,0,0,.62);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line-dark);
+}
+.brand {
+  display: flex; align-items: center; gap: .5rem;
+  text-decoration: none; color: #f5f5f7;
+  font-size: .8125rem; font-weight: 600; letter-spacing: -.01em;
+}
+.brand svg { width: 22px; height: 22px; }
+.idx-btn, .close {
+  appearance: none; border: 1px solid rgba(255,255,255,.22); background: transparent; color: #fff;
+  font: 600 .75rem/1 var(--sans); letter-spacing: 0;
+  padding: .55rem .9rem; border-radius: 980px;
+}
+.close { background: #e8e8ed; color: var(--ink); border: 0; }
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 78svh;
+  background: radial-gradient(120% 80% at 80% 0%, rgba(90,120,150,.18), transparent 50%),
+              radial-gradient(80% 50% at 10% 100%, rgba(198,176,138,.08), transparent 46%),
+              #000;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 var(--pad) 3.25rem;
+  z-index: 1;
+}
+.clouds {
+  display: block;
+  position: absolute;
+  left: -10%;
+  top: 4%;
+  width: 120%;
+  height: 38%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(1.2px);
+  opacity: .9;
+}
+.crest {
+  position: absolute;
+  right: 0.35rem;
+  top: 8%;
+  width: min(170px, 46vw);
+  height: auto;
+  z-index: 2;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 16px 32px rgba(0,0,0,.55));
+}
+@media (min-width: 760px) {
+  .crest { width: 230px; right: 4%; top: 9%; }
+}
+.brand .crest, .brand svg {
+  position: static;
+  width: 22px;
+  height: 22px;
+  filter: none;
+  transform: none;
+}
+.crest-mini {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 2.4rem auto 0;
+  opacity: .92;
+  transform: rotate(-7deg);
+}
+.hero-copy { position: relative; z-index: 2; max-width: 34rem; }
+.kicker {
+  margin: 0 0 .75rem;
+  font-size: .75rem; font-weight: 600;
+  color: var(--mute-on-dark); letter-spacing: .08em; text-transform: uppercase;
+}
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 11vw, 4.5rem);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -.038em;
+  color: #f5f5f7;
+}
+h1 span {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ice);
+  letter-spacing: -.02em;
+}
+.subhead {
+  margin: .9rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f5f5f7;
+}
+.lede {
+  margin: .7rem 0 0;
+  color: #d2d2d7;
+  font-size: 1.08rem;
+  max-width: 22rem;
+  font-family: var(--serif);
+  font-style: italic;
+  line-height: 1.45;
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(var(--read), 100%);
+  margin: 0 auto;
+  padding: 0 var(--pad) 5rem;
+}
+.rule {
+  display: flex; align-items: center; gap: .75rem;
+  margin: 2.75rem 0 1.25rem;
+  font-size: .72rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--mute-on-dark);
+}
+.rule::after { content: ""; flex: 1; height: 1px; background: var(--line-dark); }
+.entry {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 1.6rem 1.35rem 1.7rem;
+  margin: 0 0 1rem;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06);
+}
+.entry.featured { padding: 1.85rem 1.4rem 2rem; }
+.meta {
+  display: flex; justify-content: space-between;
+  margin: 0 0 .55rem;
+  font-size: .72rem; font-weight: 600;
+  color: var(--muted); letter-spacing: .04em; text-transform: uppercase;
+}
+.entry-head h2 {
+  margin: 0 0 1.15rem;
+  font-family: var(--display);
+  font-size: 1.55rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.028em;
+}
+.prose p { margin: 0 0 1em; color: var(--ink); }
+.prose p:last-child { margin-bottom: 0; }
+.beat {
+  font-size: 1.22rem;
+  font-weight: 500;
+  font-style: italic;
+  font-family: var(--serif);
+  letter-spacing: -.01em;
+  line-height: 1.3;
+  margin: 1.2em 0 !important;
+}
+.axiom {
+  margin: 1.55em 0 1.4em !important;
+  padding: 0;
+  border: 0;
+  color: var(--ink) !important;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.28rem;
+  line-height: 1.38;
+  letter-spacing: -.012em;
+  font-weight: 400;
+}
+.axiom::before {
+  content: "“";
+  display: block;
+  font-family: var(--serif);
+  font-style: normal;
+  font-size: 2.6rem;
+  line-height: .7;
+  color: var(--gold);
+  margin-bottom: .35rem;
+}
+.axiom::after {
+  content: "”";
+  font-style: normal;
+  color: var(--gold);
+}
+.destiny {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.2rem;
+  letter-spacing: -.01em;
+  line-height: 1.35;
+  margin: 1.25em 0 .4em !important;
+}
+.send {
+  color: var(--muted) !important;
+  font-size: .84rem;
+  font-weight: 500;
+  margin-top: 1.4em !important;
+}
+.foot {
+  padding: 2.5rem 0 1rem;
+  color: var(--mute-on-dark);
+  font-size: .92rem;
+}
+.foot b { color: #f5f5f7; font-weight: 600; }
+.drawer {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0,0,0,.28);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
+.drawer.open { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: min(22rem, 100%);
+  background: #fff;
+  padding: calc(env(safe-area-inset-top, 0px) + 1rem) 1.2rem 2rem;
+  overflow: auto;
+}
+.sheet h3 {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 0 0 1rem; font-size: 1.05rem;
+}
+.sheet a {
+  display: flex; flex-direction: column; gap: .15rem;
+  padding: .8rem 0; border-bottom: 1px solid var(--line);
+  text-decoration: none; color: var(--ink);
+}
+.i-date { font-size: .7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+.i-title { font-size: .98rem; font-weight: 600; letter-spacing: -.015em; }
+@media (min-width: 760px) {
+  .wrap { margin-left: auto; margin-right: auto; }
+  .hero { padding: 0 max(var(--pad), calc(50vw - 20rem)) 3.5rem; }
+  .hero-copy { max-width: 36rem; }
+  .entry { padding: 2rem 2.1rem 2.1rem; }
+}
+#gate {
+  position: fixed; inset: 0; z-index: 90;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--pad);
+}
+#gate.gone { display: none; }
+#gate form {
+  width: min(20rem, 100%);
+  text-align: center;
+}
+#gate label {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.6rem;
+  margin: 0 0 1.2rem;
+  color: #f5f5f7;
+}
+#gate input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.28);
+  color: #fff;
+  font: 400 1.05rem/1.4 var(--sans);
+  padding: .7rem 0;
+  outline: none;
+  text-align: center;
+  letter-spacing: .08em;
+}
+#gate button {
+  margin-top: 1.4rem;
+  appearance: none;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font: 600 .75rem/1 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: .7rem 1.4rem;
+  border-radius: 980px;
+}
+#gate .err { color: #c45d7a; font-size: .8rem; min-height: 1.2em; margin-top: .8rem; }
+#smoke {
+  position: fixed; inset: 0; z-index: 85;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  display: none;
+}
+#smoke.on { display: block; }
+body.gated { overflow: hidden; }
+#tapplay {
+  position: fixed; inset: 0; z-index: 88;
+  display: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+#tapplay.show { display: block; }
+</style>
+</head>
+<body class="gated">
+<div id="gate">
+  <form id="gate-form" autocomplete="off">
+    <label for="pw">the cloud</label>
+    <input id="pw" type="password" name="pw" inputmode="text" autocapitalize="off" autocomplete="off" autofocus>
+    <button type="submit">enter</button>
+    <p class="err" id="gate-err" aria-live="polite"></p>
+  </form>
+</div>
+<canvas id="smoke"></canvas>
+<button type="button" id="tapplay" aria-label="play intro"></button>
+<svg class="stars" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+  <circle cx="4%" cy="8%" r="1.1" fill="#fff" opacity=".7"/>
+  <circle cx="12%" cy="18%" r="0.5" fill="#fff" opacity=".35"/>
+  <circle cx="18%" cy="6%" r="0.9" fill="#fff" opacity=".7"/>
+  <circle cx="27%" cy="14%" r="0.45" fill="#fff" opacity=".3"/>
+  <circle cx="33%" cy="4%" r="0.6" fill="#e8f0ff" opacity=".5"/>
+  <circle cx="41%" cy="11%" r="0.5" fill="#fff" opacity=".4"/>
+  <circle cx="48%" cy="7%" r="1" fill="#fff" opacity=".75"/>
+  <circle cx="56%" cy="16%" r="0.4" fill="#fff" opacity=".28"/>
+  <circle cx="63%" cy="5%" r="0.7" fill="#fff" opacity=".55"/>
+  <circle cx="71%" cy="12%" r="0.5" fill="#d7e6f4" opacity=".45"/>
+  <circle cx="78%" cy="8%" r="0.85" fill="#fff" opacity=".65"/>
+  <circle cx="86%" cy="15%" r="0.4" fill="#fff" opacity=".3"/>
+  <circle cx="93%" cy="6%" r="0.6" fill="#fff" opacity=".5"/>
+  <circle cx="8%" cy="32%" r="0.5" fill="#fff" opacity=".32"/>
+  <circle cx="22%" cy="28%" r="0.7" fill="#fff" opacity=".5"/>
+  <circle cx="37%" cy="34%" r="0.4" fill="#fff" opacity=".25"/>
+  <circle cx="52%" cy="26%" r="0.55" fill="#fff" opacity=".4"/>
+  <circle cx="67%" cy="31%" r="0.9" fill="#fff" opacity=".62"/>
+  <circle cx="81%" cy="24%" r="0.45" fill="#fff" opacity=".33"/>
+  <circle cx="95%" cy="29%" r="0.6" fill="#fff" opacity=".48"/>
+  <circle cx="14%" cy="48%" r="0.4" fill="#fff" opacity=".22"/>
+  <circle cx="29%" cy="52%" r="0.65" fill="#fff" opacity=".42"/>
+  <circle cx="44%" cy="46%" r="0.5" fill="#fff" opacity=".3"/>
+  <circle cx="59%" cy="54%" r="0.8" fill="#fff" opacity=".55"/>
+  <circle cx="74%" cy="49%" r="0.4" fill="#fff" opacity=".26"/>
+  <circle cx="88%" cy="57%" r="0.55" fill="#fff" opacity=".38"/>
+  <circle cx="6%" cy="68%" r="0.7" fill="#fff" opacity=".45"/>
+  <circle cx="19%" cy="74%" r="0.4" fill="#fff" opacity=".24"/>
+  <circle cx="34%" cy="70%" r="0.5" fill="#fff" opacity=".32"/>
+  <circle cx="49%" cy="76%" r="0.9" fill="#fff" opacity=".58"/>
+  <circle cx="61%" cy="69%" r="0.4" fill="#fff" opacity=".22"/>
+  <circle cx="76%" cy="73%" r="0.6" fill="#fff" opacity=".4"/>
+  <circle cx="91%" cy="67%" r="0.45" fill="#fff" opacity=".28"/>
+  <circle cx="11%" cy="88%" r="0.5" fill="#fff" opacity=".3"/>
+  <circle cx="26%" cy="92%" r="0.7" fill="#fff" opacity=".48"/>
+  <circle cx="42%" cy="86%" r="0.4" fill="#fff" opacity=".22"/>
+  <circle cx="57%" cy="91%" r="0.55" fill="#fff" opacity=".35"/>
+  <circle cx="72%" cy="84%" r="0.8" fill="#fff" opacity=".52"/>
+  <circle cx="84%" cy="90%" r="0.4" fill="#fff" opacity=".25"/>
+  <circle cx="97%" cy="83%" r="0.6" fill="#fff" opacity=".4"/>
+</svg>
+<div class="progress"></div>
+<nav class="nav">
+  <a class="brand" href="#top">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="none" stroke="#c6b08a" stroke-width="1.2"/>
+      <path d="M18 38c1-7 8-11 14-9 2-6 12-7 16-1 6-1 11 5 8 11H20c-4 0-5-5-2-7z" fill="none" stroke="#e8eef4" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M32 16l1.2 3.2L36.5 20 33.2 22l.8 3.5L32 23.6 30 25.5l.8-3.5L28 20l3.3-1 1.2-3z" fill="#c6b08a"/>
+    </svg>
+    Cloud
+  </a>
+  <button class="idx-btn" type="button">Index</button>
+</nav>
+<header class="hero" id="top">
+  <svg class="clouds" viewBox="0 0 800 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <g fill="#fff">
+      <ellipse cx="90" cy="310" rx="120" ry="38"/>
+      <ellipse cx="170" cy="292" rx="70" ry="32"/>
+      <ellipse cx="40" cy="298" rx="55" ry="24"/>
+      <ellipse cx="400" cy="330" rx="180" ry="46"/>
+      <ellipse cx="490" cy="308" rx="90" ry="36"/>
+      <ellipse cx="320" cy="312" rx="80" ry="30"/>
+      <ellipse cx="700" cy="300" rx="140" ry="42"/>
+      <ellipse cx="640" cy="282" rx="70" ry="28"/>
+      <ellipse cx="760" cy="290" rx="50" ry="22"/>
+      <ellipse cx="250" cy="248" rx="52" ry="20" opacity=".75"/>
+      <ellipse cx="580" cy="236" rx="44" ry="18" opacity=".7"/>
+      <ellipse cx="130" cy="230" rx="36" ry="14" opacity=".45"/>
+    </g>
+  </svg>
+  <svg class="crest" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <path id="crest-ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/>
+      <linearGradient id="goldline" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f0e2c4"/>
+        <stop offset="50%" stop-color="#c6b08a"/>
+        <stop offset="100%" stop-color="#8a7350"/>
+      </linearGradient>
+    </defs>
+    <path d="M18 42c8-22 38-36 72-34 28 2 62 8 86 38 12 16 22 48 8 78-10 22-8 44 12 52" fill="none" stroke="url(#goldline)" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M182 158c-18 18-52 28-88 26-40-2-72-18-86-48-8-16-4-38 10-52" fill="none" stroke="url(#goldline)" stroke-width="1.1" opacity=".7"/>
+    <path d="M34 28l18 4M168 46l-12 10M22 120l14-4M170 132 156 126" stroke="#c6b08a" stroke-width=".8" opacity=".8"/>
+    <text fill="#c6b08a" font-size="7.4" font-family="Inter, Helvetica, sans-serif" letter-spacing="2.8" font-weight="600">
+      <textPath href="#crest-ring">NOTES FROM THE CLOUD · LOS ANGELES ·</textPath>
+    </text>
+    <path d="M48 124c-4-22 10-38 32-36 4-22 36-30 52-8 8-4 22-2 28 10 18-10 40 8 28 28 16 2 22 26-6 34l-8 14c-6 10-22 8-28-2-8 12-28 14-40 2-10 8-28 6-36-8-12 6-24-6-22-18z" fill="none" stroke="#f2f5f8" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M70 118c6-14 22-16 32-6 8-14 28-12 34 4" fill="none" stroke="#c6b08a" stroke-width=".8"/>
+    <path d="M86 142c4 8 10 10 16 8M108 144c6 10 14 8 20 2" stroke="#c6b08a" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M100 44l3.2 7.2 8.2 1.2-4.8 6.8 3.4 8-8-3.8-8.4 4.2 2.2-8.4-6.2-5.6 8.2-2.4z" fill="#c6b08a"/>
+    <circle cx="78" cy="108" r="2.4" fill="#c6b08a"/>
+    <circle cx="128" cy="106" r="2.1" fill="#c6b08a"/>
+  </svg>
+  <div class="hero-copy">
+    <p class="kicker">Los Angeles · 2025–2026</p>
+    <h1>Notes from the <span>Cloud</span></h1>
+    <p class="subhead">Spun Street Diaries</p>
+    <p class="lede">Thoughts from a homeless diary. Remember that time my life was such a mess? Here is what I was doing.</p>
+  </div>
+</header>
+<main class="wrap">
+  <p class="rule">Tonight</p>
+
+<article class="entry featured" id="entry-01">
+  <header class="entry-head">
+    <p class="meta"><span>Today</span><span>November 28, 2026</span></p>
+    <h2>Entry One</h2>
+  </header>
+  <div class="prose">
+<p>Might be the first entry where every word is spelled correctly. Not because I’ve turned a corner — I just made several spectacularly poor decisions today and somehow still didn’t get high.</p>
+<p>Coming down hard on the bus. Full of hate. The seat vibrates under my bony ass like it’s disappointed in what it found. Every pothole feels personal.</p>
+<p>I was one aggressive speed bump away from letting my skull meet the homeless woman’s shopping cart beside me. Who was I to stand in the way of public transportation and its higher purpose?</p>
+<p class="beat">Then I looked up.</p>
+<p>Across the aisle, within arm’s reach: fine-ass man in gray sweats. Unmistakable bulge. Uncut. I can tell. I’ve developed a level of foreskin literacy no university has ever offered. 💎</p>
+<p>Suddenly my brain is back online. Knees. Foreskin. Taste. My hole twitches. My tongue has already clocked in. 🤤</p>
+<p class="beat">Eye contact.</p>
+<p class="beat">It’s my boyfriend.</p>
+<p class="beat">Of fucking course it is.</p>
+<p>Apparently losing the apartment, the money, and the dignity still isn’t enough to stop the universe from arranging a sexual awakening on an LADOT bus.</p>
+<p class="beat">There he is. My favorite bad decision.</p>
+<p>I look like the lost-and-found bin at a circuit party. He still looks like the reason I’d ignore every red flag in Los Angeles County.</p>
+<p>The high left. The money left. The apartment left. But my ridiculous attraction to this man is thriving. 💎</p>
+<p class="axiom">You can lose everything and still have a type.</p>
+<p>Mine is uncut, emotionally complicated, and sitting across from me on the fucking bus.</p>
+<p class="destiny">Gay meth destiny doesn’t miss.<br>It just takes public transportation.</p>
+<p class="send">Send love and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+  <svg class="crest-mini" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="30" fill="none" stroke="#c6b08a" stroke-width="1"/>
+    <path d="M16 38c1-8 9-12 16-9 3-7 14-8 18 0 7-2 13 6 9 12H18c-5 0-6-6-2-8z" fill="none" stroke="#e8eef4" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M32 14l1.4 3.6L37 19l-3.2 2.4.8 3.8L32 23.2 29.4 25l.8-3.8L27 19l3.6-1.4z" fill="#c6b08a"/>
+  </svg>
+  <p class="rule">The year</p>
+
+<article class="entry" id="entry-02">
+  <header class="entry-head">
+    <p class="meta"><span>02</span><span>December 25, 2025</span></p>
+    <h2>Christmas beard</h2>
+  </header>
+  <div class="prose">
+<p class="beat">I cannot find my razor.</p>
+<p>This is not a grooming choice. This is a scavenger hunt hosted by chaos. I look like a man who got invited to Christmas and RSVP’d with facial hair that has unionized.</p>
+<p>The mirror is doing charity work. I am doing witness protection from myself. Somewhere a drugstore is fully stocked and I am fully not.</p>
+<p class="axiom">You can lose the plot and still have holiday lighting.</p>
+<p class="destiny">Gay meth destiny does not gift wrap. It grows it out.</p>
+<p class="send">Send stockings and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-03">
+  <header class="entry-head">
+    <p class="meta"><span>03</span><span>March 2, 2026</span></p>
+    <h2>I lost my vape, so naturally: espresso martini</h2>
+  </header>
+  <div class="prose">
+<p>I lost my vape. A tiny plastic tragedy. I mourn it like it paid rent.</p>
+<p>Then I ask the internet how to make an espresso martini, because if the nervous system is going to be unemployed it can at least be garnished.</p>
+<p>I do not have espresso. I do not have martini. I have a missing vape and the confidence of a bartender who got fired for vibes.</p>
+<p class="axiom">You can misplace nicotine and still have a cocktail program.</p>
+<p class="destiny">Gay meth destiny shaken, not found.</p>
+<p class="send">Send olives and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-04">
+  <header class="entry-head">
+    <p class="meta"><span>04</span><span>March 6, 2026</span></p>
+    <h2>two halves of a hobby</h2>
+  </header>
+  <div class="prose">
+<p>Might be the first pipe I ever broke on purpose. Might’ve been gravity. At this altitude, both feel like a personality.</p>
+<p>One second I’m a functioning adult with a glass accessory. The next, I’m standing there holding two halves of a very expensive hobby, like a bridesmaid who dropped the bouquet and is still expected to make a toast.</p>
+<p>I laugh. Because if I don’t laugh, I have to clean. Cleaning would imply I live somewhere with a dustpan and a future.</p>
+<p class="destiny">Gay meth destiny doesn’t do Tupperware. It does shatter.</p>
+<p class="send">Send glue and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-05">
+  <header class="entry-head">
+    <p class="meta"><span>05</span><span>March 7–8, 2026</span></p>
+    <h2>the air mattress is also in recovery</h2>
+  </header>
+  <div class="prose">
+<p class="beat">The air mattress has a hole.</p>
+<p>Of course it does. I asked the internet how to patch it like I’m performing surgery on a cloud. Every morning I wake up closer to the floor, which is honest of the furniture if nothing else.</p>
+<p>I am being slowly lowered into my circumstances overnight. A gentle eviction by deflation. By 6 a.m. I am in a taco of vinyl and poor planning.</p>
+<p class="axiom">You can lose the apartment and still have a bed that quits before you do.</p>
+<p class="destiny">Gay meth destiny leaks. It just does it quietly.</p>
+<p class="send">Send patches and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-06">
+  <header class="entry-head">
+    <p class="meta"><span>06</span><span>March 14, 2026</span></p>
+    <h2>visiting scholar, Department of Meth Mouth</h2>
+  </header>
+  <div class="prose">
+<p>The tweaker era was kind of a blackout. That is the academic term.</p>
+<p>Tonight’s research question, asked in earnest, no shade, genuinely curious:</p>
+<p>How does one have meth mouth when they slam?</p>
+<p>I want a footnote. I want a diagram. I want a university that will never exist. I have the scientific method of a man who has not slept and will not be publishing.</p>
+<p class="axiom">You can forget whole months and still peer-review a smile.</p>
+<p class="destiny">Gay meth destiny loves a seminar. Attendance: whoever’s still up.</p>
+<p class="send">Send citations and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-07">
+  <header class="entry-head">
+    <p class="meta"><span>07</span><span>March 16, 2026</span></p>
+    <h2>twenty hours, zero plot</h2>
+  </header>
+  <div class="prose">
+<p class="beat">Twenty hours in a hotel.</p>
+<p>Not a sex marathon. A group project that never turned in the assignment.</p>
+<p>The room has a king bed, bad art, and enough AC to freeze a corpse into optimism. We have time. We have privacy. We have the entire point of spending money we do not have.</p>
+<p class="beat">What we do not have: sex.</p>
+<p>I become a scholar of the minibar without opening it. I study the blackout curtains like they’re going to testify. My hole files a formal complaint with hospitality.</p>
+<p>By hour eighteen I have developed a spiritual relationship with the ice machine. It at least shows up.</p>
+<p class="axiom">You can rent a room for the plot and still go home with only the plot.</p>
+<p class="destiny">Gay meth destiny booked the suite. It forgot the scene.</p>
+<p class="send">Send points and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-08">
+  <header class="entry-head">
+    <p class="meta"><span>08</span><span>March 20, 2026</span></p>
+    <h2>prix fixe: TV dinner and a pipe</h2>
+  </header>
+  <div class="prose">
+<p class="beat">He plans a romantic night.</p>
+<p>The budget is under fifteen dollars. The entrée is a TV dinner. Dessert is a pipe.</p>
+<p>I am not joking: I have a boner. This is the most honest date in Los Angeles County. No small plates. No natural wine. No one pretending we have a patio.</p>
+<p>A microwave sings our song. The tray burns my thumb like a ring.</p>
+<p class="axiom">You can be broke and still get courted. The courtship just comes with heating instructions.</p>
+<p class="destiny">Gay meth destiny does not do tasting menus. It does Swanson.</p>
+<p class="send">Send napkins and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-09">
+  <header class="entry-head">
+    <p class="meta"><span>09</span><span>March 23, 2026</span></p>
+    <h2>he ordered some, like Instacart</h2>
+  </header>
+  <div class="prose">
+<p>He cannot find good meth. This is said with the gravity of a sommelier who has been personally failed by Napa.</p>
+<p>Then, like it’s Instacart: he ordered some.</p>
+<p>I said no. I was persistent. I was practically a pamphlet.</p>
+<p>Then he said chemsex like it was a restaurant with a waitlist, and my spine filed the paperwork before my morals clocked in. I bent over and asked where the pipe was. Career pivot. Fast.</p>
+<p>Somewhere a higher power is watching a man with a graduate-adjacent vocabulary become a drive-thru.</p>
+<p class="axiom">You can have standards and a zipper. Today the zipper unionized.</p>
+<p class="send">Send menus and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-10">
+  <header class="entry-head">
+    <p class="meta"><span>10</span><span>March 28, 2026</span></p>
+    <h2>reconnaissance, bench edition</h2>
+  </header>
+  <div class="prose">
+<p>I walked up to the condo. Then I sat on the bus-stop bench so I could stalk from a distance. I said this out loud. In a text. With a lol.</p>
+<p>I am a spy whose cover is public transit furniture. The 217 is my handler. If he looks out the window he will see a very committed bush, except the bush has a TAP card.</p>
+<p>I thought something bad happened. I have been so worried. I have also been so seated.</p>
+<p class="axiom">You can miss someone and still make it look like a commute.</p>
+<p class="destiny">Gay meth destiny does surveillance. It just uses the city’s benches.</p>
+<p class="send">Send binoculars and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-11">
+  <header class="entry-head">
+    <p class="meta"><span>11</span><span>April 4, 2026</span></p>
+    <h2>Tesla, no key, no notes</h2>
+  </header>
+  <div class="prose">
+<p>I ask the internet how to unlock a Tesla without the key.</p>
+<p>This is not a heist. This is a lifestyle. Somewhere a car that costs more than my last three years is blinking at me like I am a raccoon with Wi-Fi.</p>
+<p>I do not have the fob. I have optimism and a browser tab. If Elon is reading this: no.</p>
+<p class="axiom">You can lose the apartment, the plot, and the fob, and still try to negotiate with a computer on wheels.</p>
+<p class="destiny">Gay meth destiny does not valet. It Googles.</p>
+<p class="send">Send fobs and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-12">
+  <header class="entry-head">
+    <p class="meta"><span>12</span><span>April 15, 2026</span></p>
+    <h2>RSVP: bring glass or don’t come</h2>
+  </header>
+  <div class="prose">
+<p class="beat">Do not come without a pipe I can have.</p>
+<p>I say this like it’s a dress code. Black tie, but make it smoke shop. If you show up empty-handed you are underdressed for the chaos.</p>
+<p>I am serious about the pipe. I am a hostess with standards and no Tupperware. Bring an extra. Bring a soda for when I get back. I have become the event.</p>
+<p>Then I break the pipe anyway, because I contain multitudes and also gravity.</p>
+<p class="axiom">You can have a door policy and still live like a pop-up.</p>
+<p class="destiny">Gay meth destiny has a plus-one. The plus-one is stemware.</p>
+<p class="send">Send plus-ones and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-13">
+  <header class="entry-head">
+    <p class="meta"><span>13</span><span>April 17, 2026</span></p>
+    <h2>4:07 a.m., sidewalk is extra</h2>
+  </header>
+  <div class="prose">
+<p>Update from the sidewalk: a man has started a fire. Not a metaphor. An actual fire. On the actual sidewalk. At an hour that should only exist for bakeries and bad ideas.</p>
+<p>I am awake enough to receive this information and not awake enough to be surprised. Los Angeles after dark is just a group chat with worse lighting.</p>
+<p>I do not help. I do not film. I simply add it to the running list of things that happened before sunrise that I will later describe as “a vibe.”</p>
+<p>Some people journal gratitude. I journal arson-adjacent urban planning.</p>
+<p class="destiny">Gay meth destiny keeps the city warm. Inefficiently.</p>
+<p class="send">Send marshmallows and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-14">
+  <header class="entry-head">
+    <p class="meta"><span>14</span><span>May 2, 2026</span></p>
+    <h2>Consumer Reports, spun edition</h2>
+  </header>
+  <div class="prose">
+<p>Quality-control question, asked in earnest, as if Consumer Reports still takes my calls:</p>
+<p>Is it normal for a cheap pipe’s head to sink in the second you light it?</p>
+<p>The glass answers for itself. It slumps like it also lost the apartment. I have never related to an object so fast.</p>
+<p>I am out here doing product testing with no salary, no clipboard, and hair that has unionized against me. If this were a job, I’d want dental. If this were a date, I’d want an apology from the manufacturer.</p>
+<p>I consider putting it on a card that is not mine and buying the thickest glass in the shop, like we’re registering at Crate &amp; Barrel for a wedding nobody’s invited to.</p>
+<p class="axiom">You can lose the lease and still have opinions about stemware.</p>
+<p class="destiny">Gay meth destiny shops clearance. Then complains.</p>
+<p class="send">Send receipts and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-15">
+  <header class="entry-head">
+    <p class="meta"><span>15</span><span>May 12, 2026</span></p>
+    <h2>overflow parking, spiritually</h2>
+  </header>
+  <div class="prose">
+<p>Church parking lot. Sunday-adjacent. I am not here for Jesus. I am here for logistics.</p>
+<p>I text something I will never put on a prayer card: can you come fill this up, as bad as that sounds.</p>
+<p>It sounds bad. It is bad. The asphalt still says yes. A Honda Civic two spots over is having a more Christian morning than I am.</p>
+<p>I look like I lost a fight with a fog machine and then applied to be a cautionary tale. My reflection in the church window tries to tithe me out of the frame.</p>
+<p>If God is real, He’s seen worse. If He isn’t, the parking lot still has excellent cell service.</p>
+<p class="destiny">Gay meth destiny does not skip service. It just parks in the overflow.</p>
+<p class="send">Send hymns and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-16">
+  <header class="entry-head">
+    <p class="meta"><span>16</span><span>May 23, 2026</span></p>
+    <h2>I can look up the times</h2>
+  </header>
+  <div class="prose">
+<p class="beat">Take the bus.</p>
+<p class="beat">I’ll take the bus.</p>
+<p>Do you need me to tell you which bus and look up times.</p>
+<p>I am now LADOT customer service with a crush. I am Google Maps in a beanie. I am doing trip planning for two adults who cannot be trusted with a schedule or a snack.</p>
+<p>The 217 does not care that we are in love. The 217 cares that it is twelve minutes away.</p>
+<p class="axiom">You can lose the car and still have a dispatcher.</p>
+<p class="destiny">Gay meth destiny transfers. Ask for a TAP.</p>
+<p class="send">Send schedules and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-17">
+  <header class="entry-head">
+    <p class="meta"><span>17</span><span>June 3, 2026</span></p>
+    <h2>Noah’s hatchback</h2>
+  </header>
+  <div class="prose">
+<p>Coming down. One hit last night, which is the kind of math addicts use to feel responsible.</p>
+<p>In a few hours I will be sleeping in a Honda Civic with a cat, a dog, and enough trash to qualify as a compostable personality. Noah’s Ark, but make it a hatchback and nobody brought two of anything useful. Just one of me, which is already too many.</p>
+<p>The Civic is packed like we’re fleeing a hurricane that is specifically my choices. Tycho is judging the packing. Kuma is doing emotional support incorrectly. I am the captain of a ship that does not have a shower.</p>
+<p class="axiom">You can lose the apartment and still have a seating chart.</p>
+<p class="destiny">Gay meth destiny carpools. It does not valet.</p>
+<p class="send">Send kibble and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-18">
+  <header class="entry-head">
+    <p class="meta"><span>18</span><span>June 12, 2026</span></p>
+    <h2>the roach had a meet-cute</h2>
+  </header>
+  <div class="prose">
+<p>Bus stop. Bags. Arm already filing for workers’ comp. I sit for one second like a person who has rights.</p>
+<p class="beat">Cockroach on my hand.</p>
+<p>I do not scream like a civilian. I flinch like a Broadway understudy and throw everything I own into the street. Kuma loses his remaining mind. The roach, I assume, has a more stable evening plan than I do.</p>
+<p>There is no leash. The next bus is in thirty-six minutes. The dog is cold. I am in a relationship with LADOT that has outlasted several jobs.</p>
+<p>I came here to rest. The insect had a meet-cute.</p>
+<p class="destiny">Gay meth destiny does public transit. The wildlife does improv.</p>
+<p class="send">Send Raid and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-19">
+  <header class="entry-head">
+    <p class="meta"><span>19</span><span>June 23, 2026</span></p>
+    <h2>my card does not swipe</h2>
+  </header>
+  <div class="prose">
+<p>I need a new card. Mine does not swipe. I can take the bus as planned.</p>
+<p>“As planned” is doing a lot of work. The plan is: the machine said no, so the city said maybe.</p>
+<p>I cannot do laundry. I cannot do capitalism. I can do a route. I am a man of simple talents.</p>
+<p class="axiom">You can be declined at the reader and still accepted by the 2.</p>
+<p class="destiny">Gay meth destiny does not chip. It taps, incorrectly.</p>
+<p class="send">Send a card that works and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-20">
+  <header class="entry-head">
+    <p class="meta"><span>20</span><span>July 7, 2026</span></p>
+    <h2>seated, not hosted</h2>
+  </header>
+  <div class="prose">
+<p>I am at a restaurant we used to dine at like people with reservations.</p>
+<p>I look like the lost-and-found bin again, except this time the bin sat down. I take a table. I do not ask. I occupy space with the confidence of a man who used to have a haircut.</p>
+<p>Staff are doing the math: is he waiting, or is he a situation. I am both. I am a prix-fixe warning label.</p>
+<p>I do not order. Ordering would require a card that swipes and a face that negotiates. I am simply… seated. Like a sculpture titled *Guest Who Used To Tip*.</p>
+<p class="axiom">You can lose the apartment, the job, and the plot, and still know which table gets the good light.</p>
+<p class="destiny">Gay meth destiny does not wait to be hosted. It buses itself.</p>
+<p class="send">Send bread and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-21">
+  <header class="entry-head">
+    <p class="meta"><span>21</span><span>September 15, 2026</span></p>
+    <h2>seasonal palette: dropped</h2>
+  </header>
+  <div class="prose">
+<p>He takes a while. The reason, when it arrives, is elite:</p>
+<p>He found some of that pink dope. He dropped it.</p>
+<p>Somewhere on the floor of Los Angeles County: a very specific color, having a better vanishing act than my career. We are now a search party for glitter that ruins lives.</p>
+<p>I want to be mad at the delay. I am too busy respecting the slapstick. Charlie Chaplin, if Charlie Chaplin had a dealer and worse shoes.</p>
+<p class="axiom">You can have a whole personality and still lose the plot on carpet.</p>
+<p class="destiny">Gay meth destiny comes in seasonal palettes. This season: dropped.</p>
+<p class="send">Send blacklights and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-22">
+  <header class="entry-head">
+    <p class="meta"><span>22</span><span>September 19, 2026</span></p>
+    <h2>limited time only</h2>
+  </header>
+  <div class="prose">
+<p class="beat">Pink dope and pussy grope.</p>
+<p>That is the whole business plan. He has limited time to use the pink on pussy. I am living in a coupon. I am a flash sale with feelings.</p>
+<p>I text it back like I’m branding a pop-up. If we had a storefront the window would just say that and a city inspector would take the rest of the week off.</p>
+<p class="axiom">You can be in a relationship and still lose to marketing.</p>
+<p class="destiny">Gay meth destiny does not do loyalty points. It does limited time.</p>
+<p class="send">Send flyers and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-23">
+  <header class="entry-head">
+    <p class="meta"><span>23</span><span>September 27, 2026</span></p>
+    <h2>bench negotiations fail</h2>
+  </header>
+  <div class="prose">
+<p class="beat">I try to sleep at the bus stop.</p>
+<p class="beat">I fail.</p>
+<p>The bench has the ergonomics of a warning. The streetlight is doing God’s work and I am not grateful. Every bus that is not mine feels personal. My bony ass has now been disappointed by both public transit and architecture.</p>
+<p>People waiting for the 217 get a free installation piece: man attempting unconsciousness as a housing strategy. Reviews are mixed. I do not get a blanket. I get a schedule.</p>
+<p class="axiom">You can be tired enough to negotiate with furniture and still lose.</p>
+<p class="destiny">Gay meth destiny does not tuck you in. It taps the sign.</p>
+<p class="send">Send earplugs and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-24">
+  <header class="entry-head">
+    <p class="meta"><span>24</span><span>September 29, 2026</span></p>
+    <h2>effort noted, high pending</h2>
+  </header>
+  <div class="prose">
+<p>I was already smoking when I told him to come over. Then I blew a couple more clouds, which is how you know the invitation was sincere.</p>
+<p>Later I take three hits at once. Twice. Hours apart. I do not even get high.</p>
+<p>The product has filed for unemployment. My lungs showed up. The high ghosted. I have never been so overqualified for nothing.</p>
+<p>I want my life back — job, money, friends, a door that closes — and the universe hands me a performance review: *effort noted, results pending.*</p>
+<p class="axiom">You can lose the apartment and still get rejected by the drugs.</p>
+<p class="destiny">Gay meth destiny doesn’t always hit. Sometimes it just bills you for the attempt.</p>
+<p class="send">Send refunds and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-25">
+  <header class="entry-head">
+    <p class="meta"><span>25</span><span>October 20, 2026</span></p>
+    <h2>I got off the bus I just got on</h2>
+  </header>
+  <div class="prose">
+<p class="beat">I’m leaving — getting on the bus.</p>
+<p class="beat">I just got on the bus.</p>
+<p>I texted the moment I was getting on. Then I said I’m getting on. Then I said I’m on it. Then I called.</p>
+<p>Then I got off the bus and I’m walking to you.</p>
+<p>This is not transportation. This is a one-man show about indecision with a TAP card. LADOT should charge me twice. Once for the ride. Once for the bit.</p>
+<p class="axiom">You can announce a departure four times and still arrive on foot.</p>
+<p class="destiny">Gay meth destiny boards. Then it second-guesses.</p>
+<p class="send">Send transfers and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-26">
+  <header class="entry-head">
+    <p class="meta"><span>26</span><span>October 23, 2026</span></p>
+    <h2>late seating, outside</h2>
+  </header>
+  <div class="prose">
+<p>Falling asleep on the bench in front of Raffalo’s.</p>
+<p>This is not a bit. This is my spine doing community theater. The bus is packed; he will text that later like it’s a weather report. I am the forecast: chance of drool, low dignity.</p>
+<p>A restaurant that has seen me fed is now seeing me horizontal-adjacent. If they remember my order, I hope they forget my posture.</p>
+<p>I have to go, Papa. The bench and I have reached an understanding. It was never going to be a bed. I was never going to be on time.</p>
+<p class="axiom">You can have a favorite restaurant and still use the bus stop like a Motel 6.</p>
+<p class="destiny">Gay meth destiny takes the late seating. It just takes it outside.</p>
+<p class="send">Send espresso and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+<article class="entry" id="entry-27">
+  <header class="entry-head">
+    <p class="meta"><span>27</span><span>November 18, 2026</span></p>
+    <h2>we will not make it if we bus it</h2>
+  </header>
+  <div class="prose">
+<p class="beat">Fifty-five by bus.</p>
+<p class="beat">We will not make it if we bus it.</p>
+<p class="beat">The bus was late.</p>
+<p class="beat">That bus ride was fun.</p>
+<p>Four texts. An entire novella. I have known marriages with worse communication and better punctuality.</p>
+<p class="axiom">You can do the math on a route and still lose to a schedule that does not love you back.</p>
+<p class="destiny">Gay meth destiny is 8–10 minutes out. Historically.</p>
+<p class="send">Send a car and crystals. 🏳️‍🌈💎💀</p>
+  </div>
+</article>
+  <p class="foot"><b>Notes from the Cloud.</b> Written for other queens getting clean. The high left. The joke stayed.</p>
+</main>
+<div class="drawer">
+  <div class="sheet">
+    <h3>Index <button class="close" type="button">Close</button></h3>
+    <a href="#entry-01"><span class="i-date">November 28, 2026</span><span class="i-title">Entry One</span></a><a href="#entry-02"><span class="i-date">December 25, 2025</span><span class="i-title">Christmas beard</span></a><a href="#entry-03"><span class="i-date">March 2, 2026</span><span class="i-title">I lost my vape, so naturally: espresso martini</span></a><a href="#entry-04"><span class="i-date">March 6, 2026</span><span class="i-title">two halves of a hobby</span></a><a href="#entry-05"><span class="i-date">March 7–8, 2026</span><span class="i-title">the air mattress is also in recovery</span></a><a href="#entry-06"><span class="i-date">March 14, 2026</span><span class="i-title">visiting scholar, Department of Meth Mouth</span></a><a href="#entry-07"><span class="i-date">March 16, 2026</span><span class="i-title">twenty hours, zero plot</span></a><a href="#entry-08"><span class="i-date">March 20, 2026</span><span class="i-title">prix fixe: TV dinner and a pipe</span></a><a href="#entry-09"><span class="i-date">March 23, 2026</span><span class="i-title">he ordered some, like Instacart</span></a><a href="#entry-10"><span class="i-date">March 28, 2026</span><span class="i-title">reconnaissance, bench edition</span></a><a href="#entry-11"><span class="i-date">April 4, 2026</span><span class="i-title">Tesla, no key, no notes</span></a><a href="#entry-12"><span class="i-date">April 15, 2026</span><span class="i-title">RSVP: bring glass or don’t come</span></a><a href="#entry-13"><span class="i-date">April 17, 2026</span><span class="i-title">4:07 a.m., sidewalk is extra</span></a><a href="#entry-14"><span class="i-date">May 2, 2026</span><span class="i-title">Consumer Reports, spun edition</span></a><a href="#entry-15"><span class="i-date">May 12, 2026</span><span class="i-title">overflow parking, spiritually</span></a><a href="#entry-16"><span class="i-date">May 23, 2026</span><span class="i-title">I can look up the times</span></a><a href="#entry-17"><span class="i-date">June 3, 2026</span><span class="i-title">Noah’s hatchback</span></a><a href="#entry-18"><span class="i-date">June 12, 2026</span><span class="i-title">the roach had a meet-cute</span></a><a href="#entry-19"><span class="i-date">June 23, 2026</span><span class="i-title">my card does not swipe</span></a><a href="#entry-20"><span class="i-date">July 7, 2026</span><span class="i-title">seated, not hosted</span></a><a href="#entry-21"><span class="i-date">September 15, 2026</span><span class="i-title">seasonal palette: dropped</span></a><a href="#entry-22"><span class="i-date">September 19, 2026</span><span class="i-title">limited time only</span></a><a href="#entry-23"><span class="i-date">September 27, 2026</span><span class="i-title">bench negotiations fail</span></a><a href="#entry-24"><span class="i-date">September 29, 2026</span><span class="i-title">effort noted, high pending</span></a><a href="#entry-25"><span class="i-date">October 20, 2026</span><span class="i-title">I got off the bus I just got on</span></a><a href="#entry-26"><span class="i-date">October 23, 2026</span><span class="i-title">late seating, outside</span></a><a href="#entry-27"><span class="i-date">November 18, 2026</span><span class="i-title">we will not make it if we bus it</span></a>
+  </div>
+</div>
+<script>
+const GATE_KEY = 'nfc-ok';
+const GATE_HASH = 'baedd6ffd5f287f90ac902ba5c7d622db84c092aed62d5239781d57c2ec32503';
+const bar = document.querySelector('.progress');
+const drawer = document.querySelector('.drawer');
+const gate = document.getElementById('gate');
+const smoke = document.getElementById('smoke');
+const tapplay = document.getElementById('tapplay');
+const gateErr = document.getElementById('gate-err');
+
+document.querySelector('.idx-btn').onclick = () => drawer.classList.add('open');
+document.querySelector('.close').onclick = () => drawer.classList.remove('open');
+drawer.addEventListener('click', e => { if (e.target === drawer) drawer.classList.remove('open'); });
+document.querySelectorAll('.sheet a').forEach(a => a.onclick = () => drawer.classList.remove('open'));
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  bar.style.width = (max>0 ? (h.scrollTop/max)*100 : 0) + '%';
+}, {passive:true});
+
+async function sha256hex(s) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function unlock() {
+  gate.classList.add('gone');
+  document.body.classList.remove('gated');
+}
+
+function playIntroAudio(ctx) {
+  const t0 = ctx.currentTime + 1.35;
+  const shriek = ctx.createOscillator();
+  const shriekG = ctx.createGain();
+  shriek.type = 'sawtooth';
+  shriek.frequency.setValueAtTime(1680, t0);
+  shriek.frequency.exponentialRampToValueAtTime(3100, t0 + 0.22);
+  shriek.frequency.exponentialRampToValueAtTime(2400, t0 + 0.48);
+  shriekG.gain.setValueAtTime(0.0001, t0);
+  shriekG.gain.exponentialRampToValueAtTime(0.22, t0 + 0.04);
+  shriekG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
+  shriek.connect(shriekG).connect(ctx.destination);
+  shriek.start(t0);
+  shriek.stop(t0 + 0.52);
+
+  const heStart = t0 + 0.62;
+  for (let i = 0; i < 8; i++) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    const t = heStart + i * 0.11;
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(920 + (i % 2) * 180, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    o.connect(g).connect(ctx.destination);
+    o.start(t);
+    o.stop(t + 0.1);
+  }
+}
+
+function blowSmoke() {
+  const ctx2 = smoke.getContext('2d');
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  smoke.width = innerWidth * dpr;
+  smoke.height = innerHeight * dpr;
+  smoke.classList.add('on');
+  const parts = [];
+  const mouthY = innerHeight * 0.42;
+  for (let i = 0; i < 90; i++) {
+    parts.push({
+      x: -40 + Math.random() * 30,
+      y: mouthY + (Math.random() - 0.5) * 48,
+      vx: 4.2 + Math.random() * 5.4,
+      vy: (Math.random() - 0.5) * 1.4,
+      r: 28 + Math.random() * 70,
+      a: 0.12 + Math.random() * 0.22,
+      life: 0,
+      max: 90 + Math.random() * 50
+    });
+  }
+  let frame = 0;
+  const tick = () => {
+    ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx2.clearRect(0, 0, innerWidth, innerHeight);
+    parts.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.992;
+      p.r *= 1.012;
+      p.life++;
+      const fade = 1 - p.life / p.max;
+      ctx2.beginPath();
+      ctx2.fillStyle = `rgba(210,218,226,${Math.max(0, p.a * fade)})`;
+      ctx2.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx2.fill();
+    });
+    frame++;
+    if (frame < 160) requestAnimationFrame(tick);
+    else {
+      smoke.classList.remove('on');
+      ctx2.clearRect(0, 0, innerWidth, innerHeight);
+    }
+  };
+  requestAnimationFrame(tick);
+}
+
+async function runIntro(fromGesture) {
+  blowSmoke();
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') await ac.resume();
+    playIntroAudio(ac);
+    if (ac.state === 'suspended' && !fromGesture) tapplay.classList.add('show');
+  } catch (e) {
+    if (!fromGesture) tapplay.classList.add('show');
+  }
+}
+
+tapplay.onclick = () => {
+  tapplay.classList.remove('show');
+  runIntro(true);
+};
+
+document.getElementById('gate-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const hex = await sha256hex(document.getElementById('pw').value.trim());
+  if (hex !== GATE_HASH) {
+    gateErr.textContent = 'not that.';
+    return;
+  }
+  localStorage.setItem(GATE_KEY, '1');
+  unlock();
+  runIntro(true);
+});
+
+if (localStorage.getItem(GATE_KEY) === '1') {
+  unlock();
+  runIntro(false);
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') tapplay.classList.add('show');
+  } catch (_) {
+    tapplay.classList.add('show');
+  }
+}
+</script>
+</body>
+</html>
