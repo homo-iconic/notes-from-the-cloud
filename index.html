@@ -103,7 +103,7 @@ body {
   width: min(148px, 38vw);
   height: auto;
   z-index: 2;
-  transform: rotate(-7deg);
+  transform: rotate(-4deg);
   transform-origin: 50% 45%;
   filter: drop-shadow(0 16px 32px rgba(0,0,0,.55));
   overflow: visible;
@@ -312,6 +312,8 @@ h1 span {
   padding: var(--pad);
 }
 #gate.gone { display: none; }
+#gate.remembered input,
+#gate.remembered .err { display: none; }
 #gate form {
   width: min(20rem, 100%);
   text-align: center;
@@ -441,9 +443,9 @@ body.gated { overflow: hidden; }
 <nav class="nav">
   <a class="brand" href="#top">
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="30" fill="#16140f" stroke="#c6b08a" stroke-width="2"/>
-      <path d="M14 38c2-10 12-14 20-8 4-12 22-12 26 2 8-2 14 8 6 14H18c-8 2-8-6-4-8z" fill="#eef3f8"/>
-      <path d="M26 46l4 8 3-7 4 9 3-8" fill="none" stroke="#c6b08a" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="32" cy="32" r="29" fill="#12100c" stroke="#c6b08a" stroke-width="2"/>
+      <path d="M16 36c3-9 12-12 18-6 3-10 20-10 24 3 6-1 11 7 4 12H19c-6 1-6-5-3-9z" fill="#eef3f8"/>
+      <path d="M28 22l2 10M42 20 38 34M32 8v8" stroke="#c6b08a" stroke-width="1" fill="none"/>
     </svg>
     Cloud
   </a>
@@ -469,24 +471,28 @@ body.gated { overflow: hidden; }
   <svg class="crest" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
       <linearGradient id="goldfill" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#f3e6c4"/>
-        <stop offset="55%" stop-color="#c6b08a"/>
-        <stop offset="100%" stop-color="#8a6f45"/>
+        <stop offset="0%" stop-color="#f4e7c8"/>
+        <stop offset="50%" stop-color="#c6b08a"/>
+        <stop offset="100%" stop-color="#7d6240"/>
       </linearGradient>
     </defs>
-    <circle cx="100" cy="100" r="92" fill="#14120e" stroke="url(#goldfill)" stroke-width="10"/>
-    <path d="M38 118c-8-28 10-52 42-48 8-32 52-40 72-8 14-10 38-2 42 22 22-6 36 22 18 40-2 28-28 36-46 28-12 18-40 22-58 4-16 12-42 6-50-16-12 8-24-6-20-22z" fill="#f2f5f8"/>
-    <path d="M78 148l8 22 7-18 9 24 7-20 8 18" fill="url(#goldfill)"/>
-    <ellipse cx="78" cy="108" rx="7" ry="9" fill="#14120e"/>
-    <ellipse cx="126" cy="106" rx="6.5" ry="8.5" fill="#14120e"/>
-    <circle cx="80" cy="106" r="2.2" fill="#f3e6c4"/>
-    <circle cx="128" cy="104" r="2" fill="#f3e6c4"/>
-    <path d="M100 36l8 18 20 3-14 14 4 20-18-10-18 11 4-21-14-14 20-3z" fill="url(#goldfill)"/>
-    <polygon class="sz" points="28,52 31,60 40,61 33,67 35,76 28,71 21,76 23,67 16,61 25,60"/>
-    <polygon class="sz" points="168,44 171,50 178,51 173,56 174,63 168,59 162,63 163,56 158,51 165,50"/>
-    <polygon class="sz" points="22,140 24,146 31,147 26,151 27,157 22,153 17,157 18,151 13,147 20,146"/>
-    <polygon class="sz" points="172,138 174,144 181,145 176,149 177,155 172,151 167,155 168,149 163,145 170,144"/>
-    <polygon class="sz" points="96,18 98,23 104,24 99,27 100,32 96,29 92,32 93,27 88,24 94,23"/>
+    <circle cx="100" cy="100" r="90" fill="#100e0b" stroke="url(#goldfill)" stroke-width="6"/>
+    <circle cx="100" cy="100" r="82" fill="none" stroke="#c6b08a" stroke-width=".4" opacity=".45"/>
+    <path d="M42 116c-4-22 12-40 38-36 6-26 48-32 64-4 12-8 34 0 36 20 18-4 30 20 12 36-4 22-26 30-44 22-10 14-36 16-52 2-14 10-36 4-42-14-10 6-20-6-12-26z" fill="#f4f1ea"/>
+    <path d="M88 142l4 10 5-8 6 12 4-9" fill="none" stroke="url(#goldfill)" stroke-width="1.4" stroke-linejoin="round"/>
+    <g fill="#f4f1ea" stroke="#1a1712" stroke-width="1.1">
+      <ellipse cx="76" cy="104" rx="11" ry="13"/>
+      <ellipse cx="128" cy="102" rx="10.5" ry="12.5"/>
+    </g>
+    <ellipse cx="76" cy="105" rx="4.2" ry="5.4" fill="#1a1712"/>
+    <ellipse cx="128" cy="103" rx="4" ry="5.1" fill="#1a1712"/>
+    <path d="M66 98l22 14M70 112l16-16" stroke="url(#goldfill)" stroke-width="1.15" fill="none"/>
+    <path d="M119 96l20 13M122 110l16-15" stroke="url(#goldfill)" stroke-width="1.15" fill="none"/>
+    <path d="M100 14v28M48 38l22 26M152 36 132 64M28 100h18M154 96h20M44 160l20-18M156 158 136 138M100 168v16" stroke="url(#goldfill)" stroke-width=".85" fill="none" opacity=".9"/>
+    <path d="M100 40l6 14 15 2-11 11 3 15-13-8-14 8 3-15-11-11 15-2z" fill="url(#goldfill)"/>
+    <polygon class="sz" points="24,48 26,54 32,55 27,59 28,65 24,61 20,65 21,59 16,55 22,54"/>
+    <polygon class="sz" points="172,50 174,55 179,56 175,59 176,64 172,61 168,64 169,59 164,56 170,55"/>
+    <polygon class="sz" points="100,8 102,13 107,14 103,17 104,22 100,19 96,22 97,17 93,14 98,13"/>
   </svg>
   <div class="hero-copy">
     <p class="kicker">Los Angeles · 2025–2026</p>
@@ -525,9 +531,9 @@ body.gated { overflow: hidden; }
   </div>
 </article>
   <svg class="crest-mini" viewBox="0 0 64 64" aria-hidden="true">
-    <circle cx="32" cy="32" r="30" fill="#14120e" stroke="#c6b08a" stroke-width="3"/>
-    <path d="M14 38c2-10 12-14 20-8 4-12 22-12 26 2 8-2 14 8 6 14H18c-8 2-8-6-4-8z" fill="#eef3f8"/>
-    <path d="M24 46l4 8 3-7 4 9 3-8" fill="#c6b08a"/>
+    <circle cx="32" cy="32" r="29" fill="#100e0b" stroke="#c6b08a" stroke-width="2.4"/>
+    <path d="M16 36c3-9 12-12 18-6 3-10 20-10 24 3 6-1 11 7 4 12H19c-6 1-6-5-3-9z" fill="#f4f1ea"/>
+    <path d="M22 18l8 14M42 16 36 32" stroke="#c6b08a" stroke-width="1" fill="none"/>
   </svg>
   <p class="rule">The year</p>
 
@@ -1068,12 +1074,12 @@ function blowSmoke() {
   requestAnimationFrame(tick);
 }
 
-const TWEAKER_MS = 6000;
+const TWEAKER_MS = 7200;
 function playTweaker() {
   const hold = document.getElementById('yt-hold');
   hold.innerHTML = '';
   const iframe = document.createElement('iframe');
-  iframe.src = 'https://www.youtube.com/embed/2Mk7VTUwbck?autoplay=1&mute=0&playsinline=1&controls=0&rel=0&modestbranding=1&enablejsapi=1';
+  iframe.src = 'https://www.youtube.com/embed/F2MdybKPqfE?autoplay=1&mute=0&start=24&playsinline=1&controls=0&rel=0&modestbranding=1';
   iframe.allow = 'autoplay; encrypted-media; fullscreen';
   iframe.setAttribute('allowfullscreen', '');
   iframe.setAttribute('playsinline', '');
@@ -1099,6 +1105,11 @@ tapplay.onclick = () => {
 document.getElementById('gate-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   playTweaker();
+  if (gate.classList.contains('remembered')) {
+    unlock();
+    runIntro();
+    return;
+  }
   const hex = await sha256hex(document.getElementById('pw').value.trim());
   if (hex !== GATE_HASH) {
     document.getElementById('yt-hold').innerHTML = '';
@@ -1111,8 +1122,7 @@ document.getElementById('gate-form').addEventListener('submit', async (e) => {
 });
 
 if (localStorage.getItem(GATE_KEY) === '1') {
-  unlock();
-  tapplay.classList.add('show');
+  gate.classList.add('remembered');
 }
 </script>
 </body>
