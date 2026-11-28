@@ -364,13 +364,21 @@ body.gated { overflow: hidden; }
   border: 0;
   cursor: pointer;
 }
-#yt-tweaker {
+#yt-hold {
   position: fixed;
-  width: 1px; height: 1px;
-  left: -99px; top: -99px;
-  opacity: 0;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  height: 135px;
+  z-index: 86;
+  opacity: 0.02;
   pointer-events: none;
   overflow: hidden;
+}
+#yt-hold iframe {
+  width: 240px;
+  height: 135px;
+  border: 0;
 }
 #tapplay.show { display: block; }
 </style>
@@ -904,7 +912,6 @@ body.gated { overflow: hidden; }
 </div>
 <script>
 document.title = 'Notes from the Cloud — Spun Street Diaries';
-ensureYT();
 const GATE_KEY = 'nfc-ok';
 const GATE_HASH = 'baedd6ffd5f287f90ac902ba5c7d622db84c092aed62d5239781d57c2ec32503';
 const bar = document.querySelector('.progress');
@@ -1062,82 +1069,50 @@ function blowSmoke() {
 }
 
 const TWEAKER_MS = 6000;
-let ytPlayer = null;
-function ensureYT() {
-  if (window.YT && YT.Player) return Promise.resolve();
-  return new Promise(resolve => {
-    const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(); };
-    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
-      const s = document.createElement('script');
-      s.src = 'https://www.youtube.com/iframe_api';
-      document.head.appendChild(s);
-    }
-    setTimeout(resolve, 3500);
-  });
-}
 function playTweaker() {
-  ensureYT().then(() => {
-    if (!(window.YT && YT.Player)) return;
-    try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (_) {}
-    const hold = document.getElementById('yt-hold');
-    hold.innerHTML = '<div id="yt-tweaker"></div>';
-    ytPlayer = new YT.Player('yt-tweaker', {
-      videoId: '2Mk7VTUwbck',
-      width: 1,
-      height: 1,
-      playerVars: { autoplay: 1, controls: 0, playsinline: 1, modestbranding: 1, rel: 0, origin: location.origin },
-      events: {
-        onReady: (e) => {
-          try { e.target.setVolume(72); e.target.unMute(); e.target.playVideo(); } catch (_) {}
-          setTimeout(() => {
-            try { e.target.stopVideo(); } catch (_) {}
-          }, TWEAKER_MS);
-        }
-      }
-    });
-  });
+  const hold = document.getElementById('yt-hold');
+  hold.innerHTML = '';
+  const iframe = document.createElement('iframe');
+  iframe.src = 'https://www.youtube.com/embed/2Mk7VTUwbck?autoplay=1&mute=0&playsinline=1&controls=0&rel=0&modestbranding=1&enablejsapi=1';
+  iframe.allow = 'autoplay; encrypted-media; fullscreen';
+  iframe.setAttribute('allowfullscreen', '');
+  iframe.setAttribute('playsinline', '');
+  hold.appendChild(iframe);
+  setTimeout(() => { hold.innerHTML = ''; }, TWEAKER_MS);
 }
 
-async function runIntro(fromGesture) {
+async function runIntro() {
   blowSmoke();
-  playTweaker();
   try {
     const ac = new (window.AudioContext || window.webkitAudioContext)();
     if (ac.state === 'suspended') await ac.resume();
     playIntroAudio(ac);
-    if (ac.state === 'suspended' && !fromGesture) tapplay.classList.add('show');
-  } catch (e) {
-    if (!fromGesture) tapplay.classList.add('show');
-  }
+  } catch (e) {}
 }
 
 tapplay.onclick = () => {
   tapplay.classList.remove('show');
-  runIntro(true);
+  playTweaker();
+  runIntro();
 };
 
 document.getElementById('gate-form').addEventListener('submit', async (e) => {
   e.preventDefault();
+  playTweaker();
   const hex = await sha256hex(document.getElementById('pw').value.trim());
   if (hex !== GATE_HASH) {
+    document.getElementById('yt-hold').innerHTML = '';
     gateErr.textContent = 'not that.';
     return;
   }
   localStorage.setItem(GATE_KEY, '1');
   unlock();
-  runIntro(true);
+  runIntro();
 });
 
 if (localStorage.getItem(GATE_KEY) === '1') {
   unlock();
-  runIntro(false);
-  try {
-    const ac = new (window.AudioContext || window.webkitAudioContext)();
-    if (ac.state === 'suspended') tapplay.classList.add('show');
-  } catch (_) {
-    tapplay.classList.add('show');
-  }
+  tapplay.classList.add('show');
 }
 </script>
 </body>
