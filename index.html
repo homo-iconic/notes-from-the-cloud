@@ -126,6 +126,26 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .crest .sz { animation: none; opacity: .7; }
+  .crest .pupil { animation: none; }
+}
+.crest .pupil {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: googly 2.15s cubic-bezier(.45,.05,.35,1) infinite;
+}
+.crest .pupil.p2 { animation-name: googly2; animation-duration: 1.7s; }
+@keyframes googly {
+  0%, 100% { transform: translate(0, 2px); }
+  18% { transform: translate(9px, 7px); }
+  42% { transform: translate(-8px, 9px); }
+  68% { transform: translate(7px, -6px); }
+  84% { transform: translate(-5px, -3px); }
+}
+@keyframes googly2 {
+  0%, 100% { transform: translate(2px, 0); }
+  22% { transform: translate(-9px, 6px); }
+  48% { transform: translate(8px, 8px); }
+  73% { transform: translate(-6px, -7px); }
 }
 .brand .crest, .brand svg {
   position: static;
@@ -444,8 +464,11 @@ body.gated { overflow: hidden; }
   <a class="brand" href="#top">
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
       <circle cx="32" cy="32" r="29" fill="#12100c" stroke="#c6b08a" stroke-width="2"/>
-      <path d="M16 36c3-9 12-12 18-6 3-10 20-10 24 3 6-1 11 7 4 12H19c-6 1-6-5-3-9z" fill="#eef3f8"/>
-      <path d="M28 22l2 10M42 20 38 34M32 8v8" stroke="#c6b08a" stroke-width="1" fill="none"/>
+      <path d="M15 40c2-10 12-14 19-7 4-11 21-11 25 3 6-2 11 6 4 12H19c-7 1-7-5-4-8z" fill="#eef3f8"/>
+      <circle cx="24" cy="34" r="7" fill="#f7f4ee" stroke="#c6b08a" stroke-width="1"/>
+      <circle cx="42" cy="33" r="7" fill="#f7f4ee" stroke="#c6b08a" stroke-width="1"/>
+      <circle cx="24" cy="34" r="3.4" fill="#14120e"/>
+      <circle cx="42" cy="33" r="3.4" fill="#14120e"/>
     </svg>
     Cloud
   </a>
@@ -475,24 +498,35 @@ body.gated { overflow: hidden; }
         <stop offset="50%" stop-color="#c6b08a"/>
         <stop offset="100%" stop-color="#7d6240"/>
       </linearGradient>
+      <radialGradient id="bugeye" cx="38%" cy="34%" r="62%">
+        <stop offset="0%" stop-color="#fffaf0"/>
+        <stop offset="55%" stop-color="#e8dfc8"/>
+        <stop offset="100%" stop-color="#c6b08a"/>
+      </radialGradient>
+      <clipPath id="eyeL"><circle cx="72" cy="100" r="26"/></clipPath>
+      <clipPath id="eyeR"><circle cx="132" cy="98" r="25"/></clipPath>
     </defs>
-    <circle cx="100" cy="100" r="90" fill="#100e0b" stroke="url(#goldfill)" stroke-width="6"/>
-    <circle cx="100" cy="100" r="82" fill="none" stroke="#c6b08a" stroke-width=".4" opacity=".45"/>
-    <path d="M42 116c-4-22 12-40 38-36 6-26 48-32 64-4 12-8 34 0 36 20 18-4 30 20 12 36-4 22-26 30-44 22-10 14-36 16-52 2-14 10-36 4-42-14-10 6-20-6-12-26z" fill="#f4f1ea"/>
-    <path d="M88 142l4 10 5-8 6 12 4-9" fill="none" stroke="url(#goldfill)" stroke-width="1.4" stroke-linejoin="round"/>
-    <g fill="#f4f1ea" stroke="#1a1712" stroke-width="1.1">
-      <ellipse cx="76" cy="104" rx="11" ry="13"/>
-      <ellipse cx="128" cy="102" rx="10.5" ry="12.5"/>
+    <circle cx="100" cy="100" r="90" fill="#100e0b" stroke="url(#goldfill)" stroke-width="5.5"/>
+    <path d="M36 122c-6-24 14-46 42-38 8-28 54-34 70-2 14-10 36 2 38 22 20-6 32 22 12 38-6 22-28 32-48 22-12 16-40 18-56 2-16 12-40 4-46-16-12 8-22-8-12-28z" fill="#f4f1ea"/>
+    <circle cx="72" cy="100" r="28" fill="url(#bugeye)" stroke="url(#goldfill)" stroke-width="2.2"/>
+    <circle cx="132" cy="98" r="27" fill="url(#bugeye)" stroke="url(#goldfill)" stroke-width="2.2"/>
+    <g clip-path="url(#eyeL)">
+      <g class="pupil">
+        <circle cx="72" cy="104" r="13" fill="#14110c"/>
+        <circle cx="77" cy="99" r="3.4" fill="#f4e7c8"/>
+      </g>
     </g>
-    <ellipse cx="76" cy="105" rx="4.2" ry="5.4" fill="#1a1712"/>
-    <ellipse cx="128" cy="103" rx="4" ry="5.1" fill="#1a1712"/>
-    <path d="M66 98l22 14M70 112l16-16" stroke="url(#goldfill)" stroke-width="1.15" fill="none"/>
-    <path d="M119 96l20 13M122 110l16-15" stroke="url(#goldfill)" stroke-width="1.15" fill="none"/>
-    <path d="M100 14v28M48 38l22 26M152 36 132 64M28 100h18M154 96h20M44 160l20-18M156 158 136 138M100 168v16" stroke="url(#goldfill)" stroke-width=".85" fill="none" opacity=".9"/>
-    <path d="M100 40l6 14 15 2-11 11 3 15-13-8-14 8 3-15-11-11 15-2z" fill="url(#goldfill)"/>
-    <polygon class="sz" points="24,48 26,54 32,55 27,59 28,65 24,61 20,65 21,59 16,55 22,54"/>
-    <polygon class="sz" points="172,50 174,55 179,56 175,59 176,64 172,61 168,64 169,59 164,56 170,55"/>
-    <polygon class="sz" points="100,8 102,13 107,14 103,17 104,22 100,19 96,22 97,17 93,14 98,13"/>
+    <g clip-path="url(#eyeR)">
+      <g class="pupil p2">
+        <circle cx="132" cy="102" r="12.5" fill="#14110c"/>
+        <circle cx="137" cy="97" r="3.2" fill="#f4e7c8"/>
+      </g>
+    </g>
+    <path d="M100 16v22M40 44l18 22M160 42l-16 22M30 108h14M156 104h16" stroke="url(#goldfill)" stroke-width=".8" fill="none" opacity=".85"/>
+    <path d="M100 38l5 12 13 2-10 9 2.5 13-11.5-7-12 7 3-13-10-9 13-2z" fill="url(#goldfill)"/>
+    <polygon class="sz" points="22,46 24,52 30,53 25,57 26,63 22,59 18,63 19,57 14,53 20,52"/>
+    <polygon class="sz" points="174,48 176,53 181,54 177,57 178,62 174,59 170,62 171,57 166,54 172,53"/>
+    <polygon class="sz" points="100,6 102,11 107,12 103,15 104,20 100,17 96,20 97,15 93,12 98,11"/>
   </svg>
   <div class="hero-copy">
     <p class="kicker">Los Angeles · 2025–2026</p>
@@ -531,9 +565,12 @@ body.gated { overflow: hidden; }
   </div>
 </article>
   <svg class="crest-mini" viewBox="0 0 64 64" aria-hidden="true">
-    <circle cx="32" cy="32" r="29" fill="#100e0b" stroke="#c6b08a" stroke-width="2.4"/>
-    <path d="M16 36c3-9 12-12 18-6 3-10 20-10 24 3 6-1 11 7 4 12H19c-6 1-6-5-3-9z" fill="#f4f1ea"/>
-    <path d="M22 18l8 14M42 16 36 32" stroke="#c6b08a" stroke-width="1" fill="none"/>
+    <circle cx="32" cy="32" r="29" fill="#100e0b" stroke="#c6b08a" stroke-width="2.2"/>
+    <path d="M15 40c2-10 12-14 19-7 4-11 21-11 25 3 6-2 11 6 4 12H19c-7 1-7-5-4-8z" fill="#f4f1ea"/>
+    <circle cx="24" cy="34" r="7.5" fill="#f7f4ee" stroke="#c6b08a" stroke-width="1.1"/>
+    <circle cx="42" cy="33" r="7.5" fill="#f7f4ee" stroke="#c6b08a" stroke-width="1.1"/>
+    <circle cx="24" cy="34" r="3.6" fill="#14120e"/>
+    <circle cx="42" cy="33" r="3.6" fill="#14120e"/>
   </svg>
   <p class="rule">The year</p>
 
@@ -983,19 +1020,19 @@ function spawnPuff(ox, oy, hole) {
   const px = -ny, py = nx;
   const side = (Math.random() - 0.5) * 2;
   const along = Math.random();
-  const speed = 15 + Math.random() * 10;
+  const speed = 6.5 + Math.random() * 5.5;
   return {
     hole,
-    x: ox + nx * along * 90 + px * side * (18 + along * 55),
-    y: oy + ny * along * 90 + py * side * (18 + along * 55),
-    vx: nx * speed + (Math.random() - 0.5) * 3,
-    vy: ny * speed + (Math.random() - 0.5) * 4,
-    rx: 46 + Math.random() * 110,
-    ry: 32 + Math.random() * 95,
+    x: ox + nx * along * 70 + px * side * (24 + along * 80),
+    y: oy + ny * along * 70 + py * side * (24 + along * 80),
+    vx: nx * speed + (Math.random() - 0.5) * 2.2,
+    vy: ny * speed + (Math.random() - 0.5) * 2.6,
+    rx: 70 + Math.random() * 160,
+    ry: 50 + Math.random() * 130,
     rot: Math.random() * Math.PI,
-    a: hole ? 0.12 + Math.random() * 0.16 : 0.28 + Math.random() * 0.32,
+    a: hole ? 0.1 + Math.random() * 0.12 : 0.34 + Math.random() * 0.28,
     life: 0,
-    max: 30 + Math.random() * 16,
+    max: 78 + Math.random() * 36,
     wobble: Math.random() * Math.PI * 2
   };
 }
@@ -1030,42 +1067,42 @@ function blowSmoke() {
   const ox = innerWidth + 40;
   const oy = -40;
   const parts = [];
-  for (let i = 0; i < 220; i++) parts.push(spawnPuff(ox, oy, false));
-  for (let i = 0; i < 16; i++) parts.push(spawnPuff(ox, oy, true));
+  for (let i = 0; i < 280; i++) parts.push(spawnPuff(ox, oy, false));
+  for (let i = 0; i < 14; i++) parts.push(spawnPuff(ox, oy, true));
   let frame = 0;
   const tick = () => {
     ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx2.clearRect(0, 0, innerWidth, innerHeight);
-    if (frame < 5) {
-      for (let i = 0; i < 22; i++) parts.push(spawnPuff(ox, oy, Math.random() < 0.08));
+    if (frame < 18) {
+      for (let i = 0; i < 12; i++) parts.push(spawnPuff(ox, oy, Math.random() < 0.06));
     }
     ctx2.globalCompositeOperation = 'source-over';
     parts.forEach(p => {
       if (p.hole) return;
-      p.wobble += 0.12;
-      p.x += p.vx + Math.sin(p.wobble) * 1.4;
-      p.y += p.vy + Math.cos(p.wobble) * 1.1;
-      p.rx *= 1.04;
-      p.ry *= 1.035;
+      p.wobble += 0.06;
+      p.x += p.vx + Math.sin(p.wobble) * 0.9;
+      p.y += p.vy + Math.cos(p.wobble) * 0.7;
+      p.rx *= 1.018;
+      p.ry *= 1.016;
       p.life++;
-      const fade = Math.pow(Math.max(0, 1 - p.life / p.max), 1.35);
+      const fade = Math.pow(Math.max(0, 1 - p.life / p.max), 0.95);
       if (fade > 0.03) drawPuff(ctx2, p, fade);
     });
     ctx2.globalCompositeOperation = 'destination-out';
     parts.forEach(p => {
       if (!p.hole) return;
-      p.wobble += 0.14;
-      p.x += p.vx * 0.9 + Math.sin(p.wobble) * 1.8;
-      p.y += p.vy * 0.9;
-      p.rx *= 1.05;
-      p.ry *= 1.04;
+      p.wobble += 0.08;
+      p.x += p.vx * 0.85 + Math.sin(p.wobble) * 1.1;
+      p.y += p.vy * 0.85;
+      p.rx *= 1.02;
+      p.ry *= 1.018;
       p.life++;
-      const fade = Math.pow(Math.max(0, 1 - p.life / p.max), 1.1);
+      const fade = Math.pow(Math.max(0, 1 - p.life / p.max), 0.9);
       if (fade > 0.03) drawPuff(ctx2, p, fade);
     });
     ctx2.globalCompositeOperation = 'source-over';
     frame++;
-    if (frame < 48) requestAnimationFrame(tick);
+    if (frame < 150) requestAnimationFrame(tick);
     else {
       smoke.classList.remove('on');
       ctx2.clearRect(0, 0, innerWidth, innerHeight);
@@ -1074,12 +1111,12 @@ function blowSmoke() {
   requestAnimationFrame(tick);
 }
 
-const TWEAKER_MS = 7200;
+const TWEAKER_MS = 14000;
 function playTweaker() {
   const hold = document.getElementById('yt-hold');
   hold.innerHTML = '';
   const iframe = document.createElement('iframe');
-  iframe.src = 'https://www.youtube.com/embed/F2MdybKPqfE?autoplay=1&mute=0&start=24&playsinline=1&controls=0&rel=0&modestbranding=1';
+  iframe.src = 'https://www.youtube.com/embed/F2MdybKPqfE?autoplay=1&mute=0&start=12&playsinline=1&controls=0&rel=0&modestbranding=1';
   iframe.allow = 'autoplay; encrypted-media; fullscreen';
   iframe.setAttribute('allowfullscreen', '');
   iframe.setAttribute('playsinline', '');
@@ -1105,20 +1142,30 @@ tapplay.onclick = () => {
 document.getElementById('gate-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   playTweaker();
+  blowSmoke();
   if (gate.classList.contains('remembered')) {
     unlock();
-    runIntro();
+    try {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') await ac.resume();
+      playIntroAudio(ac);
+    } catch (err) {}
     return;
   }
   const hex = await sha256hex(document.getElementById('pw').value.trim());
   if (hex !== GATE_HASH) {
     document.getElementById('yt-hold').innerHTML = '';
+    smoke.classList.remove('on');
     gateErr.textContent = 'not that.';
     return;
   }
   localStorage.setItem(GATE_KEY, '1');
   unlock();
-  runIntro();
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') await ac.resume();
+    playIntroAudio(ac);
+  } catch (err) {}
 });
 
 if (localStorage.getItem(GATE_KEY) === '1') {
