@@ -969,19 +969,20 @@ function spawnPuff(ox, oy, hole) {
   const nx = -0.76, ny = 0.58;
   const px = -ny, py = nx;
   const side = (Math.random() - 0.5) * 2;
-  const speed = 16 + Math.random() * 11;
+  const along = Math.random();
+  const speed = 15 + Math.random() * 10;
   return {
     hole,
-    x: ox + px * side * (30 + Math.random() * 70) + nx * Math.random() * 18,
-    y: oy + py * side * (30 + Math.random() * 70) + ny * Math.random() * 18,
-    vx: nx * speed + (Math.random() - 0.5) * 4,
-    vy: ny * speed + (Math.random() - 0.5) * 5,
-    rx: 18 + Math.random() * 90,
-    ry: 12 + Math.random() * 70,
+    x: ox + nx * along * 90 + px * side * (18 + along * 55),
+    y: oy + ny * along * 90 + py * side * (18 + along * 55),
+    vx: nx * speed + (Math.random() - 0.5) * 3,
+    vy: ny * speed + (Math.random() - 0.5) * 4,
+    rx: 46 + Math.random() * 110,
+    ry: 32 + Math.random() * 95,
     rot: Math.random() * Math.PI,
-    a: hole ? 0.2 + Math.random() * 0.25 : 0.1 + Math.random() * 0.28,
+    a: hole ? 0.12 + Math.random() * 0.16 : 0.28 + Math.random() * 0.32,
     life: 0,
-    max: 28 + Math.random() * 18,
+    max: 30 + Math.random() * 16,
     wobble: Math.random() * Math.PI * 2
   };
 }
@@ -1016,14 +1017,14 @@ function blowSmoke() {
   const ox = innerWidth + 40;
   const oy = -40;
   const parts = [];
-  for (let i = 0; i < 70; i++) parts.push(spawnPuff(ox, oy, false));
-  for (let i = 0; i < 28; i++) parts.push(spawnPuff(ox, oy, true));
+  for (let i = 0; i < 220; i++) parts.push(spawnPuff(ox, oy, false));
+  for (let i = 0; i < 16; i++) parts.push(spawnPuff(ox, oy, true));
   let frame = 0;
   const tick = () => {
     ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx2.clearRect(0, 0, innerWidth, innerHeight);
-    if (frame < 4) {
-      for (let i = 0; i < 8; i++) parts.push(spawnPuff(ox, oy, Math.random() < 0.28));
+    if (frame < 5) {
+      for (let i = 0; i < 22; i++) parts.push(spawnPuff(ox, oy, Math.random() < 0.08));
     }
     ctx2.globalCompositeOperation = 'source-over';
     parts.forEach(p => {
